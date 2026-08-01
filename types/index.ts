@@ -90,6 +90,7 @@ export interface ResumeAnalysis {
   readabilityScore: number
   recruiterImpression: RecruiterImpression
   interviewReadiness: number
+  recommendations?: string[]
 }
 
 export interface ATSScore {
