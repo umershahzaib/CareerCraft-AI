@@ -1,8 +1,15 @@
 import OpenAI from 'openai'
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-})
+let openaiInstance: OpenAI | null = null
+
+function getOpenAIClient(): OpenAI {
+  if (!openaiInstance) {
+    openaiInstance = new OpenAI({
+      apiKey: process.env.OPENAI_API_KEY,
+    })
+  }
+  return openaiInstance
+}
 
 export interface AIConfig {
   model?: string
@@ -25,6 +32,7 @@ export async function callOpenAI(
 ): Promise<string> {
   try {
     const finalConfig = { ...DEFAULT_CONFIG, ...config }
+    const openai = getOpenAIClient()
 
     const response = await openai.chat.completions.create({
       model: finalConfig.model!,
@@ -81,4 +89,4 @@ export function validateAPIKey(): boolean {
   return !!process.env.OPENAI_API_KEY && process.env.OPENAI_API_KEY.length > 0
 }
 
-export default openai
+export default getOpenAIClient

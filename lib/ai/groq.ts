@@ -1,8 +1,15 @@
 import Groq from 'groq-sdk'
 
-const groq = new Groq({
-  apiKey: process.env.GROQ_API_KEY,
-})
+let groqInstance: Groq | null = null
+
+function getGroqClient(): Groq {
+  if (!groqInstance) {
+    groqInstance = new Groq({
+      apiKey: process.env.GROQ_API_KEY,
+    })
+  }
+  return groqInstance
+}
 
 export interface AIConfig {
   model?: string
@@ -25,6 +32,7 @@ export async function callGroq(
 ): Promise<string> {
   try {
     const finalConfig = { ...DEFAULT_CONFIG, ...config }
+    const groq = getGroqClient()
 
     const response = await groq.chat.completions.create({
       model: finalConfig.model!,
@@ -82,4 +90,4 @@ export function validateAPIKey(): boolean {
   return !!process.env.GROQ_API_KEY && process.env.GROQ_API_KEY.length > 0
 }
 
-export default groq
+export default getGroqClient
