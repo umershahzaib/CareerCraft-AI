@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
           callGroqJSON(PROMPTS.analyzeResume(resumeText)),
           callGroqJSON(PROMPTS.atsCompatibility(resumeText)),
           callGroqJSON(PROMPTS.recruiterFeedback(resumeText, jobDescription)),
-        ])
+        ]) as [any, any, any]
 
         // If job description provided, also do comparison
         let comparisonResult = null
@@ -54,7 +54,7 @@ export async function POST(request: NextRequest) {
         }
 
         analysis = {
-          ...basicAnalysis,
+          ...(basicAnalysis as object),
           atsScore: atsCheck.atsScore,
           recruiterImpression: recruiterFeedback.recruiterImpression,
           ...(comparisonResult && {
