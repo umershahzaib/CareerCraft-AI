@@ -187,7 +187,7 @@ export function exportAsMarkdown(analysis: ResumeAnalysis, resumeText: string): 
       markdown += `**Feedback:** ${review.feedback}\n\n`
       if (review.suggestions.length > 0) {
         markdown += '**Suggestions:**\n'
-        review.suggestions.forEach(suggestion => {
+        review.suggestions.forEach((suggestion: string) => {
           markdown += `- ${suggestion}\n`
         })
         markdown += '\n'

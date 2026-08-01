@@ -46,7 +46,7 @@ export async function POST(request: NextRequest) {
         ]) as [any, any, any]
 
         // If job description provided, also do comparison
-        let comparisonResult = null
+        let comparisonResult: any = null
         if (jobDescription && jobDescription.trim().length > 0) {
           comparisonResult = await callGroqJSON(
             PROMPTS.compareWithJobDescription(resumeText, jobDescription)
@@ -54,14 +54,14 @@ export async function POST(request: NextRequest) {
         }
 
         analysis = {
-          ...(basicAnalysis as object),
+          ...(basicAnalysis as any),
           atsScore: atsCheck.atsScore,
           recruiterImpression: recruiterFeedback.recruiterImpression,
           ...(comparisonResult && {
             skillMatch: comparisonResult.skillMatch,
             keywordAnalysis: comparisonResult.keywordAnalysis,
-          }),
-        }
+          } as any),
+        } as any
         break
 
       case 'ats':
