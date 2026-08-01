@@ -109,6 +109,8 @@ export interface ATSScore {
   headers: ATSCheckItem
   footers: ATSCheckItem
   columns: ATSCheckItem
+  criticalIssues?: string[]
+  recommendations?: string[]
 }
 
 export interface ATSCheckItem {
