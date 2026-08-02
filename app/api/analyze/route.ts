@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { callGroqJSON, validateAPIKey } from '@/lib/ai/groq'
+import { callGeminiJSON, validateAPIKey } from '@/lib/ai/gemini'
 import PROMPTS from '@/lib/ai/prompts'
 import { ResumeAnalysis } from '@/types'
 
@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: 'Groq API key not configured. Please add GROQ_API_KEY to your environment variables.',
+          error: 'Gemini API key not configured. Please add GEMINI_API_KEY to your environment variables.',
         },
         { status: 500 }
       )
@@ -40,15 +40,15 @@ export async function POST(request: NextRequest) {
           atsCheck,
           recruiterFeedback,
         ] = await Promise.all([
-          callGroqJSON(PROMPTS.analyzeResume(resumeText)),
-          callGroqJSON(PROMPTS.atsCompatibility(resumeText)),
-          callGroqJSON(PROMPTS.recruiterFeedback(resumeText, jobDescription)),
+          callGeminiJSON(PROMPTS.analyzeResume(resumeText)),
+          callGeminiJSON(PROMPTS.atsCompatibility(resumeText)),
+          callGeminiJSON(PROMPTS.recruiterFeedback(resumeText, jobDescription)),
         ]) as [any, any, any]
 
         // If job description provided, also do comparison
         let comparisonResult: any = null
         if (jobDescription && jobDescription.trim().length > 0) {
-          comparisonResult = await callGroqJSON(
+          comparisonResult = await callGeminiJSON(
             PROMPTS.compareWithJobDescription(resumeText, jobDescription)
           )
         }
@@ -66,7 +66,7 @@ export async function POST(request: NextRequest) {
 
       case 'ats':
         // ATS compatibility only
-        analysis = await callGroqJSON(PROMPTS.atsCompatibility(resumeText))
+        analysis = await callGeminiJSON(PROMPTS.atsCompatibility(resumeText))
         break
 
       case 'comparison':
@@ -77,14 +77,14 @@ export async function POST(request: NextRequest) {
             { status: 400 }
           )
         }
-        analysis = await callGroqJSON(
+        analysis = await callGeminiJSON(
           PROMPTS.compareWithJobDescription(resumeText, jobDescription)
         )
         break
 
       case 'recruiter':
         // Recruiter feedback only
-        analysis = await callGroqJSON(
+        analysis = await callGeminiJSON(
           PROMPTS.recruiterFeedback(resumeText, jobDescription)
         )
         break

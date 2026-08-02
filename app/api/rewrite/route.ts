@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { callGroqJSON, validateAPIKey } from '@/lib/ai/groq'
+import { callGeminiJSON, validateAPIKey } from '@/lib/ai/gemini'
 import PROMPTS from '@/lib/ai/prompts'
 
 export const runtime = 'nodejs'
@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: 'Groq API key not configured. Please add GROQ_API_KEY to your environment variables.',
+          error: 'Gemini API key not configured. Please add GEMINI_API_KEY to your environment variables.',
         },
         { status: 500 }
       )
@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Generate optimized resume
-    const optimizedResume = await callGroqJSON(
+    const optimizedResume = await callGeminiJSON(
       PROMPTS.rewriteResume(resumeText, jobDescription),
       { maxTokens: 4000 }
     )
