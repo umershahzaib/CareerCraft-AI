@@ -20,7 +20,7 @@ export interface AIConfig {
 }
 
 const DEFAULT_CONFIG: AIConfig = {
-  model: 'gemini-1.5-flash',
+  model: 'gemini-pro',
   temperature: 0.7,
   maxTokens: 4000,
 }
@@ -36,6 +36,11 @@ export async function callGemini(
     const finalConfig = { ...DEFAULT_CONFIG, ...config }
     const genAI = getGeminiClient()
     const model = genAI.getGenerativeModel({ model: finalConfig.model! })
+
+    console.log('=== Gemini API Request ===')
+    console.log('Model:', finalConfig.model)
+    console.log('API Key (first 10 chars):', process.env.GEMINI_API_KEY?.substring(0, 10))
+    console.log('API Key length:', process.env.GEMINI_API_KEY?.length)
 
     const result = await model.generateContent({
       contents: [
@@ -55,9 +60,20 @@ export async function callGemini(
     })
 
     const response = await result.response
-    return response.text()
-  } catch (error) {
-    console.error('Gemini API Error:', error)
+    const text = response.text()
+
+    console.log('=== Gemini API Response Success ===')
+    console.log('Response length:', text.length)
+
+    return text
+  } catch (error: any) {
+    console.error('=== Gemini API Error Details ===')
+    console.error('Error name:', error.name)
+    console.error('Error message:', error.message)
+    console.error('Error status:', error.status)
+    console.error('Error statusText:', error.statusText)
+    console.error('Full error object:', JSON.stringify(error, null, 2))
+
     throw new Error('Failed to analyze resume. Please try again.')
   }
 }
@@ -69,8 +85,11 @@ export async function callGeminiJSON<T>(
   prompt: string,
   config: AIConfig = {}
 ): Promise<T> {
+  let response = ''
   try {
-    const response = await callGemini(prompt, config)
+    response = await callGemini(prompt, config)
+
+    console.log('Raw Gemini Response (first 500 chars):', response.substring(0, 500))
 
     // Extract JSON from markdown code blocks if present
     let jsonText = response.trim()
@@ -80,9 +99,12 @@ export async function callGeminiJSON<T>(
       jsonText = jsonText.replace(/```\n?/g, '').trim()
     }
 
+    console.log('Parsed JSON Text (first 500 chars):', jsonText.substring(0, 500))
+
     return JSON.parse(jsonText) as T
   } catch (error) {
     console.error('JSON Parsing Error:', error)
+    console.error('Response was:', response)
     throw new Error('Failed to parse AI response. Please try again.')
   }
 }
