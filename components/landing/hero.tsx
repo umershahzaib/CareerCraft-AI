@@ -54,13 +54,13 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
-            <Button size="lg" asChild className="group">
+            <Button size="lg" asChild className="group w-full sm:w-auto">
               <Link href="/analyzer">
                 Analyze Your Resume Free
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </Button>
-            <Button size="lg" variant="outline" asChild>
+            <Button size="lg" variant="outline" asChild className="w-full sm:w-auto">
               <Link href="#how-it-works">See How It Works</Link>
             </Button>
           </motion.div>

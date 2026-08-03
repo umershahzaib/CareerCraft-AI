@@ -4,16 +4,16 @@ import { FileText, Github, Linkedin, Mail } from "lucide-react"
 export function Footer() {
   return (
     <footer className="border-t bg-muted/50">
-      <div className="container py-12">
-        <div className="grid gap-8 lg:grid-cols-4">
-          <div className="lg:col-span-2">
+      <div className="container py-8 sm:py-12 px-4">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="sm:col-span-2 lg:col-span-2">
             <Link href="/" className="flex items-center space-x-2 mb-4">
               <div className="rounded-lg bg-primary p-2">
                 <FileText className="h-5 w-5 text-primary-foreground" />
               </div>
-              <span className="text-xl font-bold">AI Resume Analyzer</span>
+              <span className="text-lg sm:text-xl font-bold">AI Resume Analyzer</span>
             </Link>
-            <p className="text-sm text-muted-foreground mb-4">
+            <p className="text-xs sm:text-sm text-muted-foreground mb-4">
               AI-powered resume analysis tool that helps you create ATS-optimized resumes
               and land more interviews. Get instant feedback and professional suggestions.
             </p>
@@ -23,8 +23,8 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-semibold mb-4">Product</h3>
-            <ul className="space-y-2 text-sm text-muted-foreground">
+            <h3 className="font-semibold mb-4 text-sm sm:text-base">Product</h3>
+            <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
               <li>
                 <Link href="/#features" className="hover:text-foreground transition-colors">
                   Features

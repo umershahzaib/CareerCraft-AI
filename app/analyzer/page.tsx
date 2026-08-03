@@ -63,19 +63,19 @@ export default function AnalyzerPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
-      <main className="flex-1 py-12">
-        <div className="container max-w-7xl">
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold tracking-tight mb-2">
+      <main className="flex-1 py-6 sm:py-12">
+        <div className="container max-w-7xl px-4">
+          <div className="mb-6 sm:mb-8">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight mb-2">
               AI Resume Analyzer
             </h1>
-            <p className="text-muted-foreground">
+            <p className="text-sm sm:text-base text-muted-foreground">
               Upload your resume and get instant AI-powered feedback
             </p>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-3">
-            <div className="lg:col-span-2 space-y-6">
+            <div className="lg:col-span-2 space-y-4 sm:space-y-6">
               {/* File Upload */}
               <Card>
                 <CardHeader>
@@ -218,16 +218,16 @@ export default function AnalyzerPage() {
                 </CardHeader>
                 <CardContent>
                   <Tabs defaultValue="overview">
-                    <TabsList className="grid w-full grid-cols-5">
-                      <TabsTrigger value="overview">Overview</TabsTrigger>
-                      <TabsTrigger value="ats">ATS Score</TabsTrigger>
-                      <TabsTrigger value="skills">Skills</TabsTrigger>
-                      <TabsTrigger value="feedback">Feedback</TabsTrigger>
-                      <TabsTrigger value="suggestions">Suggestions</TabsTrigger>
+                    <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 h-auto">
+                      <TabsTrigger value="overview" className="text-xs sm:text-sm">Overview</TabsTrigger>
+                      <TabsTrigger value="ats" className="text-xs sm:text-sm">ATS Score</TabsTrigger>
+                      <TabsTrigger value="skills" className="text-xs sm:text-sm">Skills</TabsTrigger>
+                      <TabsTrigger value="feedback" className="text-xs sm:text-sm">Feedback</TabsTrigger>
+                      <TabsTrigger value="suggestions" className="text-xs sm:text-sm">Suggestions</TabsTrigger>
                     </TabsList>
 
                     <TabsContent value="overview" className="space-y-4 mt-6">
-                      <div className="grid gap-4 md:grid-cols-3">
+                      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         <Card>
                           <CardHeader className="pb-2">
                             <CardTitle className="text-sm font-medium text-muted-foreground">
@@ -266,15 +266,15 @@ export default function AnalyzerPage() {
                         </Card>
                       </div>
 
-                      <div className="grid gap-4 md:grid-cols-2">
+                      <div className="grid gap-4 sm:grid-cols-2">
                         <Card>
                           <CardHeader>
-                            <CardTitle>Strengths</CardTitle>
+                            <CardTitle className="text-base sm:text-lg">Strengths</CardTitle>
                           </CardHeader>
                           <CardContent>
                             <ul className="space-y-2">
                               {analysis.strengths.map((strength, i) => (
-                                <li key={i} className="flex items-start text-sm">
+                                <li key={i} className="flex items-start text-xs sm:text-sm">
                                   <CheckCircle2 className="mr-2 h-4 w-4 shrink-0 text-green-500 mt-0.5" />
                                   <span>{strength}</span>
                                 </li>
@@ -285,12 +285,12 @@ export default function AnalyzerPage() {
 
                         <Card>
                           <CardHeader>
-                            <CardTitle>Areas to Improve</CardTitle>
+                            <CardTitle className="text-base sm:text-lg">Areas to Improve</CardTitle>
                           </CardHeader>
                           <CardContent>
                             <ul className="space-y-2">
                               {analysis.weaknesses.map((weakness, i) => (
-                                <li key={i} className="flex items-start text-sm">
+                                <li key={i} className="flex items-start text-xs sm:text-sm">
                                   <AlertCircle className="mr-2 h-4 w-4 shrink-0 text-orange-500 mt-0.5" />
                                   <span>{weakness}</span>
                                 </li>
@@ -313,9 +313,9 @@ export default function AnalyzerPage() {
                           </CardHeader>
                           <CardContent>
                             <div className="flex items-center justify-center mb-6">
-                              <div className="text-6xl font-bold text-primary">
+                              <div className="text-4xl sm:text-5xl lg:text-6xl font-bold text-primary">
                                 {analysis.atsScore?.score || 0}
-                                <span className="text-2xl text-muted-foreground">/100</span>
+                                <span className="text-xl sm:text-2xl text-muted-foreground">/100</span>
                               </div>
                             </div>
 
@@ -329,19 +329,19 @@ export default function AnalyzerPage() {
                                       <div className="flex-1">
                                         <div className="flex items-center gap-2">
                                           {value.pass ? (
-                                            <CheckCircle2 className="h-4 w-4 text-green-500" />
+                                            <CheckCircle2 className="h-4 w-4 text-green-500 shrink-0" />
                                           ) : (
-                                            <AlertCircle className="h-4 w-4 text-red-500" />
+                                            <AlertCircle className="h-4 w-4 text-red-500 shrink-0" />
                                           )}
-                                          <span className="font-medium capitalize">
+                                          <span className="font-medium capitalize text-sm sm:text-base">
                                             {key.replace(/([A-Z])/g, ' $1').trim()}
                                           </span>
                                         </div>
-                                        <p className="text-sm text-muted-foreground mt-1">
+                                        <p className="text-xs sm:text-sm text-muted-foreground mt-1">
                                           {value.message}
                                         </p>
                                         {!value.pass && value.suggestion && (
-                                          <p className="text-sm text-blue-600 mt-1">
+                                          <p className="text-xs sm:text-sm text-blue-600 mt-1">
                                             💡 {value.suggestion}
                                           </p>
                                         )}
